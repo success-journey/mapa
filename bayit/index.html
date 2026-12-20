@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>הבית שמסתתר בעו"ש | מסע להצלחה</title>
+<meta name="theme-color" content="#0e2745">
+<meta name="description" content="3 דקות של שאלות על מצבים מוכרים, ומפה אישית: מה כבר עובד אצלכם, כמה זה עולה לכם היום, ומה הצעד הראשון.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="הבית שמסתתר בעו&quot;ש">
+<meta property="og:description" content="הכסף לא חסר לכם. הוא בורח. 3 דקות, ותגלו איפה הוא בורח ואיך מחזירים אותו.">
+<meta property="og:image" content="https://success-journey.github.io/mapa/bayit/og.jpg">
+<meta property="og:locale" content="he_IL">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0e2745;--navy2:#18406b;--ink:#151f32;--teal:#007370;--teal2:#22b5ae;--gold:#c9a15b;--bg:#eef2f6;--card:#fff;--muted:#56616f;--line:#dce2e9;--bubble:#f1f5f9}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:Heebo,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+.top{background:radial-gradient(120% 160% at 50% 0%,var(--navy2) 0%,var(--navy) 65%);color:#fff;position:sticky;top:0;z-index:5}
+.top .in{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.top img.logo{height:38px;width:auto}
+.top .tt{font-weight:800;font-size:16px;line-height:1.2}
+.top .st{font-size:12.5px;opacity:.75}
+.bar{height:4px;background:rgba(255,255,255,.12)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal2),var(--gold));transition:width .45s ease}
+.wrap{max-width:640px;margin:0 auto;padding:18px 14px 140px}
+/* פתיחה */
+.hero{background:var(--card);border-radius:22px;padding:30px 24px 26px;box-shadow:0 18px 50px rgba(14,39,69,.14);text-align:center;margin-top:8px}
+.kicker{display:inline-block;background:#e6f4f3;color:var(--teal);font-weight:800;font-size:13px;border-radius:30px;padding:5px 14px;margin-bottom:14px;letter-spacing:.2px}
+.hero h1{font-size:31px;line-height:1.22;margin:0 0 14px;font-weight:900;color:var(--navy);letter-spacing:-.4px}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero p{font-size:17px;color:var(--muted);margin:0 0 20px}
+.gets{display:grid;gap:10px;text-align:right;margin:0 0 24px}
+.gets div{display:flex;gap:12px;align-items:center;background:#f6f8fb;border-radius:14px;padding:11px 14px;font-weight:600}
+.gets b{flex:0 0 30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--teal),#0a8f8a);color:#fff;font:inherit;font-weight:800;font-size:19px;padding:16px 26px;width:100%;cursor:pointer;box-shadow:0 10px 24px rgba(0,115,112,.3);transition:transform .12s}
+.btn:active{transform:scale(.98)}
+.note{font-size:13.5px;color:var(--muted);margin-top:12px}
+.who{display:flex;gap:12px;align-items:center;justify-content:center;margin-top:20px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--muted);text-align:right}
+.who img{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:0 0 52px}
+/* צ'אט */
+.chat{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:9px;align-items:flex-end;animation:in .28s ease both}
+.row.me{justify-content:flex-start;flex-direction:row-reverse}
+.row img.av{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:0 0 34px}
+.b{max-width:82%;background:var(--card);border-radius:18px 18px 18px 6px;padding:11px 15px;font-size:16.5px;box-shadow:0 2px 8px rgba(14,39,69,.07)}
+.row.me .b{background:var(--navy);color:#fff;border-radius:18px 18px 6px 18px}
+.b .sc{display:block;font-size:13px;font-weight:800;color:var(--teal);margin-bottom:2px}
+.typing{display:inline-flex;gap:4px;padding:15px 16px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#9fb0c2;animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.dock{position:fixed;inset:auto 0 0 0;background:linear-gradient(180deg,rgba(238,242,246,0),var(--bg) 22%);padding:22px 14px calc(14px + env(safe-area-inset-bottom));z-index:4}
+.dock .in{max-width:640px;margin:0 auto}
+.opts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.opt{border:1.5px solid var(--line);background:#fff;border-radius:30px;padding:11px 17px;font:inherit;font-size:16px;font-weight:600;color:var(--navy);cursor:pointer;transition:all .12s;box-shadow:0 2px 6px rgba(14,39,69,.05)}
+.opt:hover{border-color:var(--teal2)}
+.opt:active,.opt.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.inp{display:flex;gap:8px}
+.inp input{flex:1;border:1.5px solid var(--line);border-radius:14px;padding:13px 15px;font:inherit;font-size:17px;background:#fff;min-width:0}
+.inp input:focus{outline:none;border-color:var(--teal2)}
+.inp button{border:0;border-radius:14px;background:var(--teal);color:#fff;font:inherit;font-weight:800;font-size:17px;padding:0 20px;cursor:pointer}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;color:var(--muted);margin-top:10px}
+.chk input{margin-top:4px;width:17px;height:17px;flex:0 0 17px}
+.err{color:#b4442f;font-size:14px;font-weight:600;min-height:20px;margin-top:6px;text-align:center}
+.hp{position:absolute;left:-9999px}
+/* בנייה */
+.build{background:var(--card);border-radius:22px;padding:36px 24px;text-align:center;box-shadow:0 18px 50px rgba(14,39,69,.14);margin-top:8px}
+.ring{width:132px;height:132px;margin:0 auto 18px;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:30px;font-weight:900;color:var(--navy)}
+.build h2{margin:0 0 6px;color:var(--navy);font-size:22px}
+.build p{margin:0;color:var(--muted);min-height:26px}
+/* דוח */
+.rep{display:grid;gap:14px;margin-top:8px}
+.card{background:var(--card);border-radius:20px;padding:22px 22px;box-shadow:0 10px 30px rgba(14,39,69,.09)}
+.head{background:radial-gradient(130% 150% at 50% 0%,var(--navy2) 0%,var(--navy) 70%);color:#fff;text-align:center;padding:28px 22px 24px;position:relative;overflow:hidden}
+.head:after{content:"";position:absolute;inset:auto 0 0 0;height:4px;background:linear-gradient(90deg,var(--teal2),var(--gold))}
+.head .k{font-size:13.5px;letter-spacing:.3px;opacity:.8;font-weight:700}
+.head h1{font-size:26px;line-height:1.3;margin:10px 0 16px;font-weight:900}
+.arch{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:40px;padding:7px 16px 7px 8px}
+.arch i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:18px;background:linear-gradient(135deg,var(--gold),#e3c48a)}
+.arch span{font-weight:800;font-size:17px}
+.head p{margin:14px 0 0;opacity:.88;font-size:15.5px}
+.card h3{margin:0 0 10px;font-size:15px;color:var(--teal);font-weight:800;display:flex;align-items:center;gap:8px}
+.card h3:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--teal2)}
+.card p{margin:0 0 8px;font-size:16.5px}
+.q{border-right:3px solid var(--gold);background:#fbf8f2;border-radius:10px;padding:9px 13px;margin:8px 0;font-size:15.5px}
+.cost{font-size:24px;font-weight:900;color:var(--navy);margin:2px 0 6px}
+.small{font-size:13.5px;color:var(--muted)}
+.step{background:linear-gradient(135deg,#e6f4f3,#f4faf9);border:1px solid #cfe9e7}
+.quote{text-align:center;font-weight:800;color:var(--navy);font-size:19px;padding:20px}
+.offer{border:2px solid var(--teal2)}
+.offer ul{margin:6px 0 14px;padding:0 20px 0 0}
+.offer li{margin:4px 0}
+.cta{display:grid;gap:10px;margin-top:6px}
+.btn2{display:flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid var(--line);background:#fff;color:var(--navy);border-radius:14px;padding:13px;font:inherit;font-weight:700;font-size:16px;text-decoration:none;cursor:pointer}
+a.btn{text-decoration:none}
+.foot{text-align:center;font-size:12.5px;color:var(--muted);margin-top:8px}
+.foot a{color:var(--muted)}
+.rep>*{animation:in .5s ease both}.rep>*:nth-child(1){animation-delay:0.00s}.rep>*:nth-child(2){animation-delay:0.35s}.rep>*:nth-child(3){animation-delay:0.70s}.rep>*:nth-child(4){animation-delay:1.05s}.rep>*:nth-child(5){animation-delay:1.40s}.rep>*:nth-child(6){animation-delay:1.75s}.rep>*:nth-child(7){animation-delay:2.10s}.rep>*:nth-child(8){animation-delay:2.45s}.rep>*:nth-child(9){animation-delay:2.80s}.rep>*:nth-child(10){animation-delay:3.15s}.rep>*:nth-child(11){animation-delay:3.50s}.rep>*:nth-child(12){animation-delay:3.85s}.rep>*:nth-child(13){animation-delay:4.20s}
+.cur:after{content:'';display:inline-block;width:2px;height:1em;background:#fff;margin-right:3px;vertical-align:-2px;animation:dot 1s infinite}
+@media (max-width:420px){.hero h1{font-size:27px}.head h1{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="in"><img class="logo" src="/bdika/logo.webp" alt="מסע להצלחה"><div><div class="tt">הבית שמסתתר בעו"ש</div><div class="st">מסע להצלחה · מתן רג'ואן</div></div></div><div class="bar"><i id="bar"></i></div></div>
+<main class="wrap" id="app"></main>
+<div class="dock" id="dock" hidden><div class="in" id="dockIn"></div></div>
+<script>
+var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwDlH7aDUIDHHWlkOGGEl6RDR9QHIdVVP23UCjg0qm5vyLGu-rVIOLMm_dNwZMy0T9McA/exec';
+var params = new URLSearchParams(location.search);
+var SRC = ('MAPA-' + (params.get('src') || 'ישיר')).slice(0, 40);
+var TEST = params.get('test') === '1';
+var MATAN_WA = '972545091273';
+var AV = '/bdika/matan.webp';
+var app = document.getElementById('app'), dock = document.getElementById('dock'), dockIn = document.getElementById('dockIn'), bar = document.getElementById('bar');
+var LID = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+var NAME = '', A = {}, step = 0;
+
+// ===== השאלות (רבים, כדי לא להיתקע במגדר) =====
+var Q = [
+ {k:'who', t:'מה המצב אצלכם בבית?', o:['יחיד/ה','זוג','זוג עם ילדים','הורה יחיד/ה']},
+ {k:'month', sc:'תרחיש', t:'נכנסה משכורת. מה קורה בשבוע הראשון?', o:['יש תוכנית לכל שקל','קודם מעבירים לחיסכון','משלמים חובות ומקווים שיישאר','לא ממש בודקים','עד שהיא נכנסת, היא כבר נגמרה']},
+ {k:'car', sc:'תרחיש', t:'הרכב צריך תיקון של 3,500 ש"ח. מה עושים?', o:['יש חיסכון בדיוק לזה','אשראי בתשלומים','זה נכנס למינוס','לוקחים הלוואה קטנה','דוחים את התיקון']},
+ {k:'trip', sc:'תרחיש', t:'חברים מציעים סוף שבוע באילת, 2,500 ש"ח לזוג. מה עונים?', o:['אם זה בתקציב, סוגרים','יש חיסכון לחופשות','מגיע לנו, זה יסתדר','סוגרים, בתשלומים','מוותרים ומרגישים רע']},
+ {k:'id', t:'איזה משפט הכי מתאר אתכם?', o:['"אנחנו יודעים בדיוק מה קורה עם הכסף"','"אנחנו מסתדרים, רק לא ברור איך"','"תמיד קופץ משהו"','"עדיף לא להסתכל בחשבון"','"יהיה בסדר, תמיד היה"']},
+ {k:'minus', t:'כמה פעמים בחודש אתם במינוס?', o:['אף פעם','לפעמים','רוב החודש','כל הזמן']},
+ {k:'loans', t:'כמה הלוואות פתוחות יש לכם היום (חוץ ממשכנתא)?', o:['אין','אחת','2-3','יותר ממה שאני זוכר/ת']},
+ {k:'mort', t:'יש לכם משכנתא?', o:['כן, ולא בדקנו אותה שנים','כן, מחזרנו לאחרונה','עוד לא, מתכננים לקנות','לא רלוונטי']},
+ {k:'trig', t:'מה הכי גורם לכם להרגיש שהגיע הזמן לשנות?', o:['משכורת שנגמרת באמצע החודש','רוצים דירה ואין הון עצמי','ויכוחים על כסף בבית','פחד מהעתיד והפנסיה','הבנק התחיל להתקשר']},
+ {k:'year', t:'נגיד שעברה שנה והכול מסודר. מה השתנה?', o:['יש חיסכון','אין יותר מינוס','קנינו דירה','פחות לחץ בבית']},
+ {k:'when', t:'מתי הייתם רוצים להרגיש את השינוי?', o:['כבר עכשיו','תוך חודש','תוך 3 חודשים','רק בודקים כרגע']}
+];
+var TOTAL = Q.length + 2;
+
+// ===== הדפוסים (הארכיטיפים) =====
+var ARCH = {
+ fire:{n:'כבאי המשפחה', ic:'🔥', d:'אתם יודעים לפתור כל משבר, ומהר. רק שאין זמן לתכנן, כי תמיד יש שריפה חדשה.',
+  m:'{n}, הכסף לא חסר לכם. הוא נשרף על כיבוי שריפות.',
+  pat:'הכסף בורח בהוצאות "לא צפויות": רכב, שיניים, חגים, ביטוח. אצל רוב המשפחות הן חוזרות כל שנה, ולכן הן בכלל לא לא צפויות. כל אחת כזו נכנסת למינוס, והמינוס גובה ריבית.',
+  s:'אתם לא בורחים מבעיות. כשמשהו קורה, אתם מוצאים פתרון. זה בדיוק הבסיס שעליו בונים סדר.',
+  dir:'להפסיק לממן הוצאות צפויות מהמינוס, ולבנות כרית קטנה שתספוג את המכה במקומכם.',
+  st:'רשמו את 3 ההוצאות "הלא צפויות" האחרונות שלכם, וסמנו ליד כל אחת אם היא קרתה גם בשנה שעברה.'},
+ avoid:{n:'הבורחים מהמספרים', ic:'🙈', d:'אתם מרגישים שמשהו לא מסתדר, ולכן עדיף לא לפתוח את האפליקציה של הבנק.',
+  m:'{n}, הכסף לא חסר לכם. הוא בורח בדיוק איפה שלא מסתכלים.',
+  pat:'הכסף בורח בדברים הקטנים שאף אחד לא בודק: מנויים, עמלות, הוראות קבע ישנות וקניות "קטנות". כל אחד מהם לא מורגש, וביחד הם החודש שנגמר מוקדם.',
+  s:'אתם כנים עם עצמכם: עניתם על השאלון עד הסוף, וזה בדיוק הצעד שרוב האנשים דוחים.',
+  dir:'להחליף את הלחץ של הלא-נודע בתמונה אחת ברורה, גם אם בהתחלה היא לא נעימה.',
+  st:'פתחו פעם אחת את פירוט החודש האחרון, וסמנו 3 הוצאות שלא ידעתם שקיימות. בלי לשפוט, רק לראות.'},
+ opt:{n:'האופטימיים בתשלומים', ic:'☀️', d:'אתם מאמינים שזה יסתדר, ובדרך כלל זה באמת מסתדר. השאלה כמה זה עולה לכם בדרך.',
+  m:'{n}, הכסף לא חסר לכם. הוא כבר מתחלק לתשלומים של החודשים הבאים.',
+  pat:'הכסף בורח קדימה: כל קנייה בתשלומים לוקחת חתיכה מהמשכורות הבאות. כשמגיעה הוצאה חדשה, החודש כבר תפוס, ואז נכנסים עוד תשלומים.',
+  s:'יש לכם יכולת להרוויח ואופטימיות אמיתית. שני דברים שקשה מאוד ללמד.',
+  dir:'להפוך את ה"יסתדר" לתוכנית: לדעת מראש מה נכנס, מה יוצא ומה נשאר.',
+  st:'בדקו כמה תשלומים פתוחים יש לכם בכרטיסי האשראי, וכמה מהמשכורת של החודש הבא כבר תפוסה.'},
+ keep:{n:'השומרים על הקופה', ic:'🛡️', d:'אתם זהירים, חוסכים ויודעים לאן הכסף הולך. השאלה היא אם הכסף גם עובד בשבילכם.',
+  m:'{n}, הכסף לא בורח לכם. הוא פשוט עוד לא עובד בשבילכם.',
+  pat:'אצלכם הכסף לא בורח, הוא עומד. חיסכון בלי יעד ובלי תוכנית מאבד ערך כל שנה, ובינתיים היעדים הגדולים נשארים "מתישהו".',
+  s:'יש לכם שליטה, חיסכון והרגלים שרוב המשפחות רק שואפות אליהם.',
+  dir:'לתת לכל שקל שנחסך תפקיד: למה הוא מיועד, ועד מתי.',
+  st:'כתבו יעד גדול אחד לשלוש השנים הקרובות, ואת הסכום שצריך בשבילו.'}
+};
+var COST = {'אף פעם':['בעיקר כסף שעומד במקום','כנראה לא בריבית. העלות אצלכם היא הזדמנות: כסף שנחסך אבל לא מתקדם לשום מקום.'],
+ 'לפעמים':['כמה מאות ₪ בשנה','ריבית על מינוס, עמלות ותשלומים, גם כשזה "רק לפעמים".'],
+ 'רוב החודש':['בערך 1,500 עד 4,000 ₪ בשנה','ריבית מינוס ועמלות, לפי גובה המינוס הממוצע. כסף שיוצא בלי שאתם מקבלים עליו כלום.'],
+ 'כל הזמן':['3,000 ₪ בשנה ויותר','ריבית מינוס קבועה, עמלות והלוואות שמכסות הלוואות. בדרך כלל זו ההוצאה הכי גדולה שאף אחד לא רואה.']};
+
+
+// ===== תגובה לכל תשובה, כדי שזה ירגיש כמו שיחה =====
+var REACT = {
+ who:['מעולה, אז אנחנו מדברים על התקציב של אדם אחד. זה גם יתרון: כל החלטה אצלך.','זוג, כלומר שני אנשים, שני הרגלים ותקציב אחד. נראה איך זה מסתדר אצלכם.','עם ילדים כל הוצאה לא מתוכננת מורגשת פי כמה. אני לוקח את זה בחשבון.','הורה יחיד שמחזיק בית לבד, וזה דורש הרבה. נבנה מפה שמתאימה בדיוק לזה.'],
+ month:['יפה. תוכנית לכל שקל זה הרגל שרוב המשפחות לא מגיעות אליו.','חיסכון קודם, ורק אחר כך שאר ההוצאות. זה הרגל של מי שחושב קדימה.','מבין. כשהחובות לוקחים את המשכורת ראשונים, החודש מתחיל כבר באיחור.','זה הרבה יותר נפוץ ממה שנדמה. אם לא בודקים, קשה לדעת איפה זה דולף.','מכיר את התחושה הזאת. זה סימן שהכסף כבר מחולק עוד לפני שהגיע.'],
+ car:['מצוין. חיסכון שמחכה בדיוק לרגע כזה זה כרית ביטחון אמיתית.','תשלומים מרגישים קלים עכשיו, אבל הם תופסים מקום בחודשים הבאים.','הבנתי. מינוס הוא הדרך הכי יקרה לממן תיקון, ולרוב לא שמים לב לזה.','הלוואה קטנה פותרת את התיקון, ובמקביל מוסיפה עוד החזר חודשי.','דחייה נותנת שקט לרגע, אבל התיקון בדרך כלל חוזר יקר יותר.'],
+ trip:['יפה, יש מסגרת ואתם מכבדים אותה.','חיסכון ייעודי לחופשות, ככה נהנים בלי להרגיש אשמים.','מגיע לכם, באמת. השאלה רק מאיפה הכסף מגיע בפועל.','תשלומים על חופשה זה תענוג עכשיו, וחשבון שממשיך עוד חודשים.','זה כואב לוותר ולהרגיש רע. אנחנו נבנה מצב שבו לא צריך לבחור ככה.'],
+ id:['משפט של שליטה. נראה אם הכסף גם עובד בשבילכם.','"מסתדרים, רק לא ברור איך" זה אחד המשפטים הכי נפוצים שאני שומע.','כשתמיד קופץ משהו, זה בדרך כלל אותם דברים שחוזרים. נבדוק את זה.','מבין לגמרי. הרבה אנשים מעדיפים לא לדעת, כי זה מלחיץ.','אופטימיות זה כוח. נוודא רק שהיא לא עולה לכם ביוקר.'],
+ minus:['מעולה, זה כבר שם אתכם בקבוצה מצומצמת.','"לפעמים" זה גם עולה כסף. אחשב לכם כמה בערך.','רשמתי. מינוס קבוע הוא בדרך כלל ההוצאה הכי גדולה שאף אחד לא רואה.','תודה על הכנות. מינוס קבוע גובה ריבית כל חודש, ונראה כמה זה מסתכם.'],
+ loans:['אין הלוואות, זה בסיס מצוין.','הלוואה אחת, ברור ומנוהל.','כמה הלוואות במקביל זה כבר החזר שתופס חלק רציני מהמשכורת.','זה קורה יותר ממה שחושבים, ובדיוק לכן שווה לעשות סדר.'],
+ mort:['רשמתי. הרבה משכנתאות לא נבדקות שנים.','מעולה, אז החלק הזה כבר בסדר אצלכם.','מתכננים לקנות, אז ההתנהלות בחשבון היא בדיוק מה שהבנק יסתכל עליו.','בסדר גמור, נתמקד בהתנהלות היומיומית.'],
+ trig:['משכורת שנגמרת באמצע החודש זו הסיבה הכי נפוצה לבוא לליווי.','דירה בלי הון עצמי זו מטרה מצוינת להתחיל ממנה.','כשכסף הופך לוויכוח, סדר משנה את האווירה בבית.','מחשבה קדימה זה הדבר הנכון לעשות. עדיף עכשיו מאשר בעוד 10 שנים.','זה סימן שהגיע הזמן לעשות סדר לפני שזה מסתבך.'],
+ year:['חיסכון, רשמתי. זה היעד שלכם.','בלי מינוס, רשמתי. זה יעד ריאלי לעבוד עליו.','דירה, רשמתי. זה היעד הגדול.','פחות לחץ בבית, רשמתי. בסוף זה מה שכולם רוצים.'],
+ when:['עכשיו, מעולה. אז בואו נבנה לכם את המפה.','תוך חודש, יש זמן לתכנן נכון.','3 חודשים זה זמן טוב להתחיל לתכנן.','בסדר גמור, המפה תעזור גם להחליט אם ומתי.']
+};
+var MORE = {
+ who:{'זוג עם ילדים':'עם ילדים, הוצאות לא צפויות (חוגים, בריאות, חגים) הן חלק קבוע מהשנה, ולכן צריך לתכנן אותן מראש.','הורה יחיד/ה':'כשמחזיקים בית לבד, כרית ביטחון קטנה היא ההבדל בין חודש רגוע לחודש לחוץ.'},
+ trip:{'סוגרים, בתשלומים':'גם החופשה נכנסת לתשלומים. כדאי לבדוק כמה מהחודש הבא כבר תפוס.','מוותרים ומרגישים רע':'ויתור עם תחושה רעה הוא סימן שאין מסגרת שמאפשרת גם ליהנות. תקציב טוב כולל גם הנאות.','מגיע לנו, זה יסתדר':'"זה יסתדר" עובד, עד שכמה הוצאות כאלה נופלות באותו חודש.'},
+ loans:{'2-3':'2 או 3 הלוואות במקביל הן החזר שכדאי לבחון: לפעמים איחוד או סדר עדיפויות חוסך הרבה.','יותר ממה שאני זוכר/ת':'כשלא זוכרים כמה הלוואות יש, הצעד הראשון הוא פשוט לרשום את כולן במקום אחד.','אחת':'יש הלוואה אחת. כדאי לדעת בדיוק מתי היא נגמרת ומה הריבית שלה.'},
+ mort:{'עוד לא, מתכננים לקנות':'אתם מתכננים לקנות, ולכן החודשים שלפני הפנייה לבנק הם הזמן הכי טוב לעשות סדר בחשבון.','כן, ולא בדקנו אותה שנים':'המשכנתא לא נבדקה שנים. כדאי לבדוק אותה בנפרד.'},
+ trig:{'רוצים דירה ואין הון עצמי':'אמרתם שאתם רוצים דירה. הון עצמי נבנה מהכסף שהיום בורח, ולכן לעצור את הבריחה זה הצעד הראשון לדירה.','הבנק התחיל להתקשר':'כשהבנק כבר מתקשר, כל חודש של המתנה עולה עוד. זה הזמן להתחיל.','ויכוחים על כסף בבית':'כשיש תוכנית משותפת וכתובה, יש הרבה פחות על מה להתווכח.'}
+};
+
+function archOf(){
+  var s = {fire:0, avoid:0, opt:0, keep:0};
+  function add(map, v, w){ var k = map[v]; if(k) s[k] += (w || 1); }
+  add({'יש תוכנית לכל שקל':'keep','קודם מעבירים לחיסכון':'keep','משלמים חובות ומקווים שיישאר':'fire','לא ממש בודקים':'avoid','עד שהיא נכנסת, היא כבר נגמרה':'fire'}, A.month);
+  add({'יש חיסכון בדיוק לזה':'keep','אשראי בתשלומים':'opt','זה נכנס למינוס':'fire','לוקחים הלוואה קטנה':'fire','דוחים את התיקון':'avoid'}, A.car, 1.5);
+  add({'אם זה בתקציב, סוגרים':'keep','יש חיסכון לחופשות':'keep','מגיע לנו, זה יסתדר':'opt','סוגרים, בתשלומים':'opt','מוותרים ומרגישים רע':'fire'}, A.trip);
+  add({'"אנחנו יודעים בדיוק מה קורה עם הכסף"':'keep','"אנחנו מסתדרים, רק לא ברור איך"':'avoid','"תמיד קופץ משהו"':'fire','"עדיף לא להסתכל בחשבון"':'avoid','"יהיה בסדר, תמיד היה"':'opt'}, A.id, 1.5);
+  add({'אף פעם':'keep','לפעמים':'opt','רוב החודש':'fire','כל הזמן':'fire'}, A.minus);
+  add({'אין':'keep','אחת':'opt','2-3':'fire','יותר ממה שאני זוכר/ת':'avoid'}, A.loans);
+  var best = 'keep';
+  ['fire','avoid','opt','keep'].forEach(function(k){ if(s[k] > s[best]) best = k; });
+  return best;
+}
+
+function esc(x){return String(x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function post(p){ if(!ENDPOINT || TEST) return Promise.resolve(); return fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(p),keepalive:true}).catch(function(){}); }
+function ping(t){ if(!ENDPOINT || TEST) return; try{fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({t:t,src:SRC})})}catch(e){} }
+function prog(n){ bar.style.width = Math.round(n / TOTAL * 100) + '%'; }
+function scrollEnd(){ setTimeout(function(){ window.scrollTo({top:document.body.scrollHeight, behavior:'smooth'}); }, 30); }
+
+function intro(){
+  app.innerHTML = '<section class="hero">'+
+   '<span class="kicker">בדיקה אישית של 3 דקות</span>'+
+   '<h1>הבית שלכם<br><em>מסתתר בעו"ש.</em></h1>'+
+   '<p>הכסף לא חסר לכם. הוא בורח. 11 שאלות על מצבים מוכרים, ותגלו איזה דפוס כלכלי יש לכם, איפה בדיוק הכסף בורח, ואיך מחזירים אותו ומקרבים את הבית. בלי נתוני בנק ובלי מספרים מהחשבון.</p>'+
+   '<div class="gets"><div><b>1</b>איזה דפוס כלכלי יש אצלכם בבית</div><div><b>2</b>איפה הכסף בורח, וכמה זה עולה לכם</div><div><b>3</b>הצעד הראשון בדרך לבית, כבר השבוע</div></div>'+
+   '<button class="btn" id="go">מתחילים, לוקח 3 דקות</button>'+
+   '<div class="note">בלי עלות ובלי התחייבות</div>'+
+   '<div class="who"><img src="'+AV+'" alt="מתן רג\'ואן"><div><b>מתן רג\'ואן</b>, מלווה פיננסי למשפחות ויחידים. מסע להצלחה.</div></div>'+
+  '</section>';
+  document.getElementById('go').onclick = startChat;
+}
+
+function bot(html, sc, cb){
+  var row = document.createElement('div'); row.className = 'row';
+  row.innerHTML = '<img class="av" src="'+AV+'" alt=""><div class="b typing"><i></i><i></i><i></i></div>';
+  app.querySelector('.chat').appendChild(row); scrollEnd();
+  setTimeout(function(){
+    row.querySelector('.b').outerHTML = '<div class="b">'+(sc?'<span class="sc">'+sc+'</span>':'')+html+'</div>';
+    scrollEnd(); if(cb) setTimeout(cb, 180);
+  }, Math.min(1500, 450 + String(html).length * 10));
+}
+function me(t){ var row = document.createElement('div'); row.className = 'row me'; row.innerHTML = '<div class="b">'+esc(t)+'</div>'; app.querySelector('.chat').appendChild(row); scrollEnd(); }
+function showDock(html){ dockIn.innerHTML = html; dock.hidden = false; }
+function hideDock(){ dock.hidden = true; dockIn.innerHTML = ''; }
+
+function startChat(){
+  ping('start');
+  app.innerHTML = '<div class="chat"></div>';
+  bot('היי, אני העוזר הדיגיטלי של מתן 👋<br>אשאל אתכם 11 שאלות קצרות על מצבים מוכרים עם כסף, אסמן איזה דפוס חוזר אצלכם, ואכתוב לכם מפה אישית: איפה הכסף בורח ואיך עוצרים את זה.', '', function(){
+    bot('איך קוראים לך?', '', function(){
+      showDock('<form class="inp" id="nf"><input id="nm" maxlength="40" placeholder="השם הפרטי שלך" autocomplete="given-name"><button>המשך</button></form><div class="err" id="er"></div>');
+      var nm = document.getElementById('nm'); nm.focus();
+      document.getElementById('nf').onsubmit = function(e){ e.preventDefault();
+        var v = nm.value.trim(); if(v.length < 2){ document.getElementById('er').textContent = 'נא לכתוב שם'; return; }
+        NAME = v; hideDock(); me(v); prog(1);
+        bot('נעים מאוד, ' + esc(NAME) + '. בואו נתחיל.', '', function(){ ask(0); });
+      };
+    });
+  });
+}
+
+function ask(i){
+  if(i >= Q.length) return askPhone();
+  var q = Q[i];
+  bot(esc(q.t), q.sc, function(){
+    showDock('<div class="opts">' + q.o.map(function(o, j){ return '<button class="opt" data-j="'+j+'">'+esc(o)+'</button>'; }).join('') + '</div>');
+    dockIn.querySelectorAll('.opt').forEach(function(b){ b.onclick = function(){
+      b.classList.add('on'); var v = q.o[+b.dataset.j]; A[q.k] = v;
+      setTimeout(function(){ hideDock(); me(v); prog(i + 2); var r = (REACT[q.k] || [])[+b.dataset.j]; if(r) bot(esc(r), '', function(){ ask(i + 1); }); else ask(i + 1); }, 160);
+    }; });
+  });
+}
+
+function askPhone(){
+  bot('מעולה, ' + esc(NAME) + '. המפה שלכם כמעט מוכנה.<br>לאיזה נייד לשמור אותה, כדי שמתן יוכל לחזור אליכם אם תרצו?', '', function(){
+    showDock('<form id="pf"><div class="inp"><input id="ph" type="tel" inputmode="numeric" maxlength="14" placeholder="05X-XXXXXXX" autocomplete="tel"><button>לבניית המפה</button></div>'+
+     '<div class="hp"><input id="hp" tabindex="-1" autocomplete="off"></div>'+
+     '<label class="chk"><input type="checkbox" id="ok" checked> <span>מאשר/ת שמתן רג\'ואן ממסע להצלחה יחזור אליי בטלפון או בוואטסאפ לגבי המפה</span></label><div class="err" id="er"></div></form>');
+    var ph = document.getElementById('ph'); ph.focus();
+    document.getElementById('pf').onsubmit = function(e){ e.preventDefault();
+      var p = ph.value.replace(/\D/g,'').replace(/^972/,'0'), er = document.getElementById('er');
+      if(!/^05\d{8}$/.test(p)){ er.textContent = 'נא לכתוב מספר נייד תקין, 10 ספרות'; return; }
+      if(!document.getElementById('ok').checked){ er.textContent = 'צריך לסמן אישור כדי שנוכל לחזור אליכם'; return; }
+      var hpv = document.getElementById('hp').value; hideDock(); prog(TOTAL); submit(p, hpv);
+    };
+  });
+}
+
+function submit(phone, hp){
+  var ak = archOf(), ar = ARCH[ak];
+  var level = (A.minus === 'רוב החודש' || A.minus === 'כל הזמן') ? 3 : (A.minus === 'לפעמים' ? 2 : 1);
+  var fit = (A.when === 'כבר עכשיו' || A.when === 'תוך חודש') ? 'מתאים' : (A.when === 'תוך 3 חודשים' ? 'לבדיקה' : 'לא מתאים');
+  var mortgage = A.mort === 'כן, ולא בדקנו אותה שנים' || A.mort === 'עוד לא, מתכננים לקנות';
+  // ממפים למפתחות שהשרת כבר מכיר, כדי שהכול יופיע ב-CRM ובמייל בלי לשנות את השרת
+  var answers = {
+    who: A.who,
+    month: A.month,
+    cushion: 'תיקון רכב 3,500: ' + A.car,
+    debt: 'במינוס: ' + A.minus,
+    mortgage: A.mort,
+    track: 'מה הכי מתאר: ' + A.id + ' · סופ"ש באילת: ' + A.trip,
+    emotion: 'מה גורם לרצות לשנות: ' + A.trig + ' · הלוואות פתוחות: ' + A.loans,
+    goal: 'סגנון: ' + ar.n + ' · בעוד שנה: ' + A.year,
+    commit: 'מתי רוצים שינוי: ' + A.when,
+    when: 'הבית שמסתתר בעו"ש (ניסוי)'
+  };
+  var base = {src:SRC, id:LID, name:NAME, phone:phone, hp:hp};
+  post(Object.assign({t:'lead_start'}, base)).then(function(){
+    return post(Object.assign({t:'lead_done', answers:answers, pct:level*30, level:level, fit:fit, mortgage:mortgage}, base));
+  });
+  building(function(){ report(ak); });
+}
+
+function building(cb){
+  hideDock();
+  var msgs = ['מנתחים את התשובות שלכם','מזהים את הדפוס שחוזר אצלכם','מחשבים כמה זה עולה לכם','בונים את הצעד הראשון'];
+  app.innerHTML = '<section class="build"><div class="ring"><svg width="132" height="132"><circle cx="66" cy="66" r="58" stroke="#e5ebf1" stroke-width="10" fill="none"/><circle id="rc" cx="66" cy="66" r="58" stroke="url(#g)" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="364.4" stroke-dashoffset="364.4"/><defs><linearGradient id="g"><stop offset="0" stop-color="#22b5ae"/><stop offset="1" stop-color="#c9a15b"/></linearGradient></defs></svg><b id="pc">0%</b></div>'+
+   '<h2>המפה של ' + esc(NAME) + ' נבנית</h2><p id="ms">' + msgs[0] + '</p><p class="small" style="margin-top:8px">כדאי להישאר כאן, זה לוקח כמה שניות</p></section>';
+  window.scrollTo(0,0);
+  var p = 0, rc = document.getElementById('rc'), pc = document.getElementById('pc'), ms = document.getElementById('ms');
+  var t = setInterval(function(){
+    p += 2; if(p > 100) p = 100;
+    rc.style.strokeDashoffset = 364.4 * (1 - p/100); pc.textContent = p + '%';
+    ms.textContent = msgs[Math.min(3, Math.floor(p/26))];
+    if(p >= 100){ clearInterval(t); setTimeout(cb, 350); }
+  }, 70);
+}
+
+function report(ak){
+  var ar = ARCH[ak], c = COST[A.minus] || COST['לפעמים'];
+  var quotes = '<div class="q">' + esc(A.id) + '</div><div class="q">נכנסה משכורת: "' + esc(A.month) + '"</div><div class="q">תיקון של 3,500 ש"ח: "' + esc(A.car) + '"</div>';
+  var share = location.origin + location.pathname + (params.get('src') ? '?src=' + encodeURIComponent(params.get('src')) : '');
+  var waMatan = 'https://wa.me/' + MATAN_WA + '?text=' + encodeURIComponent('היי מתן, מילאתי את הבדיקה "הבית שמסתתר בעו\"ש". יצא לי הדפוס "' + ar.n + '". אשמח לפגישת מיפוי. ' + NAME);
+  var waSelf = 'https://wa.me/?text=' + encodeURIComponent('הבית שמסתתר בעו"ש, הדפוס שלי: ' + ar.n + '\nהצעד הראשון: ' + ar.st + '\n\nלבדיקה שלכם: ' + share);
+  var soft = A.when === 'רק בודקים כרגע';
+  var more = []; Object.keys(MORE).forEach(function(k){ var t = MORE[k][A[k]]; if(t) more.push(t); });
+  app.innerHTML = '<div class="rep">'+
+   '<section class="card head"><div class="k">המפה האישית של ' + esc(NAME) + '</div><h1>' + esc(ar.m.replace('{n}', NAME)) + '</h1>'+
+    '<div class="arch"><i>' + ar.ic + '</i><span>הדפוס שלכם: ' + ar.n + '</span></div><p>' + ar.d + '</p></section>'+
+   '<section class="card"><h3>איפה זה הופיע בתשובות שלכם</h3>' + quotes + '<p class="small">ומה שגורם לכם לרצות לשנות: "' + esc(A.trig) + '"</p></section>'+
+   '<section class="card"><h3>איפה הכסף בורח אצלכם</h3><p>' + ar.pat + '</p></section>'+
+   '<section class="card"><h3>מה כבר עובד אצלכם</h3><p>' + ar.s + '</p></section>'+
+   (more.length ? '<section class="card"><h3>עוד דברים שראינו בתשובות שלכם</h3>' + more.map(function(x){return '<p>• ' + x + '</p>';}).join('') + '</section>' : '')+
+   '<section class="card"><h3>כמה זה עולה לכם היום</h3><div class="cost">' + c[0] + '</div><p>' + c[1] + '</p><p class="small">הערכה גסה לפי התשובות, לא חישוב מהחשבון שלכם.</p></section>'+
+   '<section class="card"><h3>הכיוון</h3><p>' + ar.dir + '</p><p>אמרתם שבעוד שנה תרצו: <b>' + esc(A.year) + '</b>. זה בדיוק סוג היעד שעובדים עליו בליווי.</p></section>'+
+   '<section class="card step"><h3>הצעד הראשון בדרך לבית</h3><p>' + ar.st + '</p></section>'+
+   '<section class="card quote">ידע לבד לא מייצר שינוי.<br>מה שמשנה זה מישהו שעובד איתכם על זה כל שבוע.</section>'+
+   '<section class="card offer"><h3>הליווי הפיננסי של מסע להצלחה</h3><p>3 חודשים, מפגש אחד בשבוע, עם מתן רג\'ואן:</p><ul><li>סדר בהכנסות ובהוצאות</li><li>תקציב שאפשר באמת לחיות איתו</li><li>תוכנית לחיסכון וליעדים הגדולים</li><li>הרגלים שנשארים גם אחרי הליווי</li></ul>'+
+    '<p><b>' + (soft ? 'רוצים לשמוע איך זה עובד, בלי התחייבות?' : 'לפני שבוחרים מסלול, כדאי שנדבר.') + '</b> פגישת מיפוי חינם, בזום או פנים מול פנים.</p>'+
+    '<div class="cta"><a class="btn" href="' + waMatan + '" target="_blank" rel="noopener">לקביעת פגישת מיפוי בוואטסאפ</a><a class="btn2" href="' + waSelf + '" target="_blank" rel="noopener">לשמור את המפה אצלי בוואטסאפ</a></div>'+
+    '<p class="small" style="margin-top:10px">המספר שלכם אצלנו, ומתן או מישהו מהצוות יחזרו אליכם.</p></section>'+
+   '<div class="foot">מסע להצלחה · מתן רג\'ואן · <a href="/bdika/privacy.html" target="_blank">מדיניות פרטיות</a><br>המפה היא כלי להתבוננות ואינה ייעוץ פיננסי או השקעות.</div>'+
+  '</div>';
+  window.scrollTo(0,0);
+  var h = app.querySelector('.head h1'), full = h.textContent, i = 0; h.textContent = ''; h.classList.add('cur');
+  var tw = setInterval(function(){ i += 2; h.textContent = full.slice(0, i); if(i >= full.length){ clearInterval(tw); h.classList.remove('cur'); } }, 28);
+}
+
+ping('visit');
+intro();
+</script>
+</body>
+</html>

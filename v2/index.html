@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>הבית שמסתתר בעו"ש | מסע להצלחה</title><meta name="robots" content="noindex"><meta name="theme-color" content="#0e2745">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light only;--navy:#0e2745;--ink:#151f32;--teal:#007370;--teal2:#22b5ae;--gold:#c9a15b;--muted:#515c6c;--bg:#f3f5f8;--line:#dce2e9;--card:#fff;--soft:#e6f3f2;--err:#a5372a;--font:Heebo,Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scrollbar-gutter:stable;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--font);overflow-x:clip}
+h1,h2,h3,p{margin:0;text-wrap:pretty}h1,h2,h3{color:var(--navy)}h1{font-size:clamp(33px,8.6vw,54px);line-height:1.13;font-weight:800}h2{font-size:clamp(23px,5.6vw,30px);line-height:1.25;font-weight:800}h3{font-size:19px;font-weight:700}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}a{color:var(--teal)}
+:focus-visible{outline:3px solid var(--teal2);outline-offset:3px}
+.in{max-width:680px;margin:0 auto;padding-inline:max(5vw,18px)}
+.btn{min-height:56px;padding:0 30px;border:0;border-radius:14px;background:var(--teal);color:#fff;font-weight:700;font-size:18px}.btn[disabled]{opacity:.55}
+@media(hover:hover){.btn:hover{background:#005f5c}}
+.hd{background:var(--navy);color:#fff}.hd .in{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}.hd img{height:42px;width:auto;display:block}
+/* פתיחה */
+.land .in{display:grid;gap:18px;justify-items:start;padding-block:clamp(30px,8vh,72px) 40px}.land p{font-size:18px;color:var(--muted)}.land h1 span{display:block;color:var(--teal);font-size:.62em;font-weight:700;line-height:1.3;margin-top:.4em}
+.who{display:flex;gap:12px;align-items:center;color:var(--muted);font-size:15px}.who img{width:52px;height:52px;border-radius:50%;object-fit:cover}
+/* דף החשבון: השורות שמתמלאות. אותו רעיון בפתיחה, בהתקדמות ובמפה */
+.led{width:100%;list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.led li{display:grid;grid-template-columns:132px 1fr;gap:14px;padding:14px 18px;border-top:1px solid var(--line);align-items:baseline}.led li:first-child{border-top:0}
+.led b{font-size:15px;font-weight:600;color:var(--muted)}.led span{font-size:17px}
+.led.empty li{align-items:center}.led.empty i{display:block;height:10px;border-radius:5px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}
+/* ----- צ'אט: תיקון הקפיצה בטלפון ----- */
+.chat{overflow-anchor:none}.now{min-height:calc(100vh - 130px);min-height:calc(100svh - 106px)}#log:empty{display:none}
+.ctop{position:sticky;top:0;z-index:3;background:var(--bg)}
+.back{border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;border-radius:12px;min-height:44px;padding:0 18px;font-weight:600}
+.bar{display:flex;gap:4px;max-width:680px;margin:0 auto;padding:10px max(5vw,18px) 0}.bar i{flex:1;height:5px;border-radius:3px;background:var(--line);transition:background .4s}.bar i.on{background:var(--gold)}
+.cnt{font-size:14px;color:var(--muted);text-align:center;padding:4px 12px 6px;border-bottom:1px solid var(--line)}
+.log{display:flex;flex-direction:column;gap:8px;padding-top:10px}#cur{padding-bottom:12px}
+.b{max-width:86%;padding:11px 17px;border-radius:18px;line-height:1.5;font-size:18px;overflow-wrap:anywhere}
+.us{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-start-start-radius:5px}
+.me{align-self:flex-end;background:var(--navy);color:#fff;border-start-end-radius:5px;margin-block:6px 12px}
+.dots i{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:var(--teal);animation:d 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}@keyframes d{0%,60%,100%{opacity:.25}30%{opacity:1}}
+.dock{padding-block:6px max(28px,env(safe-area-inset-bottom,0px))}#dock{display:grid;gap:9px}
+.opts{display:flex;flex-direction:column;align-items:flex-start;gap:9px}
+.opt{min-height:50px;padding:11px 20px;border:1.5px solid var(--teal);border-radius:14px;background:var(--card);color:var(--navy);text-align:right;font-weight:600;line-height:1.4}.opt[aria-pressed=true]{background:var(--soft)}
+@media(hover:hover){.opt:hover,.times button:hover{background:var(--soft)}}
+.fld{display:grid;gap:6px}.fld label{font-weight:600}
+input:not([type=checkbox]),textarea{width:100%;min-height:56px;padding:12px 18px;border:1.5px solid #b9c3cf;border-radius:14px;background:var(--card);font-size:18px}
+form{display:grid;gap:12px}form.send{display:flex;gap:10px}
+.chk{display:flex;gap:10px;font-size:15px;line-height:1.5}.chk input{width:24px;height:24px;flex:none;margin:0;accent-color:var(--teal)}
+.err{color:var(--err);min-height:24px;font-size:15px;font-weight:500}.hp{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.wait{min-height:80vh;display:grid;align-content:center;justify-items:center;gap:18px;padding:0 24px}.wait .led{max-width:420px}.wait li i{width:0;transition:width .5s}.wait .led.empty i{background:var(--gold);box-shadow:none}
+/* ----- מפה ----- */
+.sec{padding-block:clamp(28px,6vw,46px)}.sec>.in{display:grid;gap:14px}.sec+.sec{border-top:1px solid var(--line)}.big{font-size:clamp(19px,4.6vw,22px);line-height:1.55}
+.mir{background:var(--navy)}.mir h1{color:#fff;font-size:clamp(28px,7.2vw,42px);line-height:1.22}.mir p{color:#c8d3df}.mir .tag{color:#e5c791;font-weight:700;font-size:18px}
+.white{background:var(--card)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{display:grid;gap:4px;align-content:start;padding:16px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);text-align:right}.card b{color:var(--navy)}.card span{font-size:16px;color:var(--muted)}.card em{font-style:normal;font-size:15px;font-weight:600;color:var(--teal)}.card[aria-pressed=true]{border-color:var(--teal);background:var(--soft)}
+.times{display:flex;gap:10px;flex-wrap:wrap}.times button{min-height:52px;padding:0 26px;border-radius:14px;border:1.5px solid var(--teal);background:var(--card);color:var(--navy);font-weight:600}.times button[aria-pressed=true]{background:var(--teal);color:#fff}
+.foot{font-size:14px;color:var(--muted);padding-block:20px 40px}
+.fail{background:#fbeceb;border:1px solid #ecc9c5;border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.draft{background:#fff6e3;border-bottom:1px solid #ecd9ae;font-size:14px;padding:4px 14px;text-align:center}.draft button{border:0;background:none;text-decoration:underline;font-weight:600;min-height:32px}
+@media(max-width:480px){.cards{grid-template-columns:minmax(0,1fr)}.led li{grid-template-columns:minmax(0,1fr);gap:2px}.led.empty li{grid-template-columns:120px 1fr;gap:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<div class="draft" id="draft" hidden><span id="dtx"></span> לראות מפה: <span id="demo"></span></div>
+<div id="app"></div>
+<script>
+{
+/* ==================== חיבורים ==================== */
+const ENDPOINT='https://script.google.com/macros/s/AKfycbyjlGnL5Aq8P4IFQKq3ljUjnKO1AxNcMzh8SvtOvGhfOmAJMgxdaucsZtS6NBRZf5tiNg/exec'; /* השרת של CRM v2 */
+const LIVE_HOST='success-journey.github.io';
+const DRAFT=true;                        /* true: נשמר רק עם ?src=test. false: באוויר */
+const RAW=(new URLSearchParams(location.search).get('src')||'ישיר').replace(/[^\w\-\u0590-\u05FF]/g,'').slice(0,34);
+const SRC='MAPA-'+RAW;                   /* אותו מבנה כמו בקישורים שכבר פורסמו */
+const LIVE=location.hostname===LIVE_HOST&&(!DRAFT||RAW==='test');
+
+/* ==================== תוכן ==================== */
+const BRAND='מסע להצלחה',PRIVACY='/bdika/privacy.html';
+const T3='3 דקות';                       /* הזמן מופיע אותו דבר בכל מקום */
+const COPY={
+ h1:'הבית שלכם מסתתר בעו"ש.',h2:'הכסף לא חסר לכם, הוא בורח.',
+ sub:`שיחה קצרה של ${T3}, ובסוף מחכה לכם מפה אישית. בלי נתוני בנק ובלי מספרים מהחשבון.`,
+ cta:'לגלות איפה הכסף שלנו',under:'רוב התשובות בלחיצה אחת',
+ rows:['איפה זה לוחץ','איך מחליטים','מה כבר עובד','מאיפה מתחילים'],
+ hello:[`היי, כאן ${BRAND}.`,`נשאל על מצבים מוכרים עם כסף, ובסוף תקבלו מפה אישית. זה לוקח ${T3}.`,'איך קוראים לך?'],
+ last:['המפה שלכם מוכנה.','נשאר רק הנייד, והיא נפתחת כאן מיד. נחזור אליכם כדי לעבור עליה יחד.'],
+ noPhone:'לפי מה שסיפרתם אין כרגע צורך בשיחה, ולכן לא ביקשנו טלפון ולא שמרנו פרטים. המפה נשארת שלכם, ואם משהו ישתנה אפשר למלא שוב.',
+ open:'לפתוח את המפה'
+};
+/* מי לא מתאים. הקו האדום של מתן עוד לא התקבל, ולכן כרגע יוצא רק מי שאין לו מה לסדר וגם לא רוצה להתחיל.
+   כשמתן ישלח קו אדום: מוסיפים כאן תנאי. */
+const UNFIT=()=>A.press==='ok'&&A.debt==='none'&&spend()===0&&A.when==='look';
+const FIT=()=>UNFIT()?'לא מתאים':A.when==='now'||A.when==='month'?'מתאים':'לבדיקה';
+const LEVEL=()=>['minus','both'].includes(A.debt)?3:A.debt==='none'&&A.press==='ok'?1:2;
+const A={};
+const kids=()=>['ck','pk'].includes(A.who),solo=()=>['one','pk'].includes(A.who);
+
+/* "נניח שמחר בבוקר": הבחירה כאן בוחרת את המפה. לשנות שם של אפשרות: o (כפתור), g (ב-CRM) */
+const STORY={
+ home:{o:'לבית: דירה, או הבית שכבר יש לנו',g:'לבית',ack:'בית זה מקום טוב להתחיל ממנו.',name:'מי שבונים בית',t:'{n}, הבית שלכם מתחיל בכסף שכבר עובר בחשבון.',key:'את הכסף שנשאר הייתם שמים קודם על הבית.',way:'מתחילים בשאלה כמה כסף הבית צריך, ומתי. אחר כך בודקים מאיפה בחודש הוא יכול להגיע.'},
+ kids:{o:'לילדים',g:'לילדים',ack:'קודם הם, מוכר.',name:'מי שחושבים על הילדים',t:'{n}, אתם כבר חושבים על הילדים. עכשיו נותנים לזה מקום קבוע בחודש.',key:'את הכסף שנשאר הייתם נותנים קודם לילדים.',way:'מתחילים בדבר אחד שחשוב לכם לתת להם, ונותנים לו מקום קבוע בחודש, לפני כל השאר.'},
+ calm:{o:'לשקט: שיהיה כסף בצד',g:'לשקט, כסף בצד',ack:'שקט שווה הרבה.',name:'מי שמחפשים שקט',t:'{n}, השקט שאתם מחפשים מתחיל בלדעת מה קורה בחשבון.',key:'את הכסף שנשאר הייתם שמים קודם בצד, בשביל השקט.',way:'מתחילים בתמונה אחת ברורה: מה נכנס, מה יוצא ומה נשאר. משם נבנה הכסף שבצד.'},
+ trip:{o:'לחופשה',g:'לחופשה',ack:'מותר ליהנות מכסף.',name:'מי שרוצים גם ליהנות',t:'{n}, אפשר ליהנות מהכסף, וגם לדעת שהוא קיים.',key:'את הכסף שנשאר הייתם שמים קודם על חופשה.',way:'מתחילים בלתת להנאה מקום משלה בחודש. ככה החופשה כבר משולמת כשיוצאים אליה.'},
+ open:{o:'עוד לא יודעים',g:'עוד לא יודעים',ack:'זו תשובה טובה, משם מתחילים.',name:'מי שפותחים אפשרות',t:'{n}, לפני שמחליטים לאן הכסף הולך, כדאי לראות איפה הוא היום.',key:'עוד לא החלטתם לאן הייתם שמים את הכסף שנשאר.',way:'מתחילים בלראות איפה הכסף היום. כשהתמונה ברורה, קל יותר לבחור לאן הוא הולך.'}
+};
+/* השאלות. n = השם ב-CRM, e = שם המדידה. תשובה: [כפתור, תגובה, משפט במפה, פירוש במפה, ערך, ניקוד הוצאה 0 עד 2] */
+const N={
+ who:{e:'who',n:'מי בבית',q:'מי אתם בבית?',o:[['לבד','תקציב אחד, והחלטות של אדם אחד.','','','one'],['זוג','שני אנשים, תקציב אחד.','','','two'],['זוג עם ילדים','בית מלא.','','','ck'],['הורה אחד עם ילדים','הרבה על כתפיים של אדם אחד.','','','pk'],['עצמאים, והכסף של העסק והבית יחד','זה קורה להרבה עצמאים.','','','biz']]},
+ press:{e:'press',n:'איפה לוחץ',q:'איפה הכסף הכי מורגש אצלכם היום?',o:()=>[
+  ['בסוף החודש','סוף החודש, הבנו.','הכי לוחץ אצלכם בסוף החודש.','','end'],
+  ['בהפתעות: רכב, שיניים, חגים','תמיד קופץ משהו.','הכי לוחץ אצלכם כשמגיעה הוצאה שלא תכננתם.','','surp'],
+  solo()?['בראש, גם כשהכול בסדר','זה מעייף לסחוב את זה.','הכסף יושב לכם בראש, גם כשהכול בסדר.','','mood']:['באווירה בבית','זה מורגש יותר מכל מספר.','הכי מורגש אצלכם באווירה בבית.','','mood'],
+  ['במשהו גדול שלא זז','לחכות לזה זה מתסכל.','יש אצלכם משהו גדול שלא זז.','','big'],
+  ['דווקא מסתדרים','יפה, אז מסתכלים קדימה.','ביום יום אתם מסתדרים.','','ok']]},
+ dEnd:{e:'day',n:'השבוע הראשון אחרי המשכורת',q:'נכנסה משכורת. מה קורה בשבוע הראשון?',o:[
+  ['קודם יורדים כל החיובים, ואז רואים מה נשאר','ככה זה בהרבה בתים.','כשנכנסת משכורת, קודם יורדים החיובים ואז רואים מה נשאר.','כשמחכים לראות מה נשאר, החודש מחליט בשבילכם.'],
+  ['היא כבר נגמרה לפני שנכנסה','חודש שמתחיל מאחור.','המשכורת כבר תפוסה עוד לפני שהיא נכנסת.','החודש שלכם מתחיל מאחור, ולכן קשה להרגיש שמשהו נשאר.'],
+  ['מרגישים שיש, וקונים מה שחיכה','מוכר, זה השבוע הטוב.','בשבוע הראשון מרגישים שיש, וקונים את מה שחיכה.','השבוע הראשון מרגיש רחב, והשבוע האחרון משלם עליו.','',2],
+  ['מעבירים משהו לצד לפני הכול','הרגל חזק.','כשנכנסת משכורת אתם קודם שמים משהו בצד.','אתם כבר שמים בצד ראשונים. מה שנשאר לבדוק הוא מה קורה ביתר החודש.']]},
+ dSurp:{e:'day',n:'תיקון של 3,500 ₪',q:'הרכב צריך תיקון של 3,500 ₪. מאיפה זה מגיע?',o:[
+  ['יש כסף בצד בדיוק לזה','זה שקט אמיתי.','לתיקון של 3,500 ₪ יש אצלכם כסף בצד.','יש לכם כסף בצד להפתעות. השאלה היא כמה פעמים בשנה הוא מתרוקן.'],
+  ['תשלומים באשראי','פותר עכשיו, ונשאר לחודשים הבאים.','תיקון של 3,500 ₪ הולך אצלכם לתשלומים.','כל הפתעה כזאת תופסת חתיכה מהחודשים הבאים.'],
+  ['נכנסים למינוס','קורה.','תיקון של 3,500 ₪ מכניס אתכם למינוס.','כשאין להפתעות מקום בחודש, המינוס הוא זה שמשלם עליהן.'],
+  ['הלוואה, או עזרה מהמשפחה','טוב שיש למי לפנות.','לתיקון של 3,500 ₪ אתם לוקחים הלוואה או נעזרים במשפחה.','ההפתעה עוברת, וההחזר נשאר איתכם.'],
+  ['דוחים את התיקון','לפעמים אין ברירה.','תיקון של 3,500 ₪ נדחה אצלכם.','מה שנדחה ממשיך לשבת בראש, גם כשלא מדברים עליו.']]},
+ dMood:{e:'day',n:'שיחה על כסף',q:'איך נגמרת אצלכם שיחה על כסף?',o:[
+  ['מחליטים משהו, וזה מחזיק שבוע','שבוע זו התחלה.','שיחה על כסף נגמרת אצלכם בהחלטה שמחזיקה שבוע.','יש רצון משני הצדדים, וחסר משהו שיחזיק אותו אחרי השבוע הראשון.'],
+  ['בוויכוח','כסף זה נושא טעון.','שיחה על כסף נגמרת אצלכם בוויכוח.','לרוב הוויכוח הוא על קנייה אחת, ומה שחסר הוא תמונה ששניכם רואים.'],
+  ['אחד מאיתנו מטפל, והשני לא נכנס לזה','חלוקה מוכרת.','אצלכם אחד מטפל בכסף, והשני לא נכנס לזה.','כשרק אחד רואה את התמונה, הוא גם סוחב אותה לבד.'],
+  ['אנחנו נמנעים ממנה','גם זו תשובה.','אתם נמנעים משיחה על כסף.','כשלא מדברים, כל אחד מנחש לבד מה המצב.'],
+  ['מדברים בנחת','יפה, זה לא מובן מאליו.','אתם מדברים על כסף בנחת.','אתם יודעים לדבר על זה, ולכן כל שינוי יהיה לכם קל יותר.']]},
+ dSolo:{e:'day',n:'הודעה מהבנק',q:'מגיעה הודעה מהבנק. מה קורה?',o:[
+  ['פותחים מיד, בדופק','מוכר.','הודעה מהבנק נפתחת אצלכם מיד, בדופק.','הדופק עולה כי אין תמונה מראש, וכל הודעה יכולה להיות הפתעה.'],
+  ['דוחים, ופותחים מתישהו','הרבה אנשים דוחים.','הודעה מהבנק מחכה אצלכם למתישהו.','מה שלא נפתח ממשיך לשבת בראש.'],
+  ['לא פותחים','תודה על הכנות.','הודעות מהבנק נשארות אצלכם סגורות.','לא לפתוח נותן שקט לרגע, והמחשבה נשארת.'],
+  ['פותחים וממשיכים הלאה','יפה.','הודעה מהבנק לא מרגשת אתכם.','ההודעה עצמה לא מפחידה אתכם. מה שיושב בראש הוא מה שיבוא אחריה.']]},
+ dBig:{e:'day',n:'הניסיון האחרון לחסוך',q:'מה קרה בפעם האחרונה שניסיתם לחסוך לזה?',o:[
+  ['התחלנו, ואז משהו קפץ','תמיד בזמן הלא נכון.','בפעם האחרונה התחלתם לחסוך, ואז משהו קפץ.','החיסכון וההפתעות יושבים אצלכם על אותו כסף, וההפתעות מנצחות.'],
+  ['חסכנו, והשתמשנו בכסף למשהו אחר','קורה להרבה.','בפעם האחרונה חסכתם, והכסף הלך למשהו אחר.','לחסוך אתם יודעים. לכסף הזה חסר שם, כדי שיישאר במקום.','',1],
+  ['אף פעם לא נשאר ממה','מובן.','עד היום לא נשאר לכם ממה לחסוך.','כשמחכים למה שיישאר, הדבר הגדול תמיד אחרון בתור.'],
+  ['חוסכים, וזה זז לאט','לאט זה גם זז.','אתם חוסכים, וזה זז לאט.','אתם כבר בדרך. השאלה היא מה יעזור לזה לזוז מהר יותר.']]},
+ dOk:{e:'day',n:'לאן הכסף הולך',q:'אתם מסתדרים. ויש לכסף גם לאן ללכת?',o:[
+  ['יש יעד, ואנחנו בדרך אליו','מצוין.','יש לכם יעד, ואתם בדרך אליו.','הבסיס קיים. מה שנשאר הוא לבדוק אם הקצב מתאים ליעד.'],
+  ['יש כסף בצד, בלי יעד','הרבה אנשים שם.','יש לכם כסף בצד, ועוד אין לו יעד.','הכסף שלכם שמור, והוא עוד לא יודע למה הוא מיועד.'],
+  ['מה שנכנס יוצא, וזה מתאזן','יציב.','מה שנכנס אצלכם יוצא, וזה מתאזן.','מאוזן זה טוב. כשהכול מתאזן, גם אין ממה לבנות את הדבר הבא.'],
+  ['לא ממש בדקנו','כנות זה טוב.','לא בדקתם לאן הכסף שלכם הולך.','תחושה טובה היא התחלה. תמונה ברורה תגיד לכם אם היא נכונה.']]},
+ sp1:{e:'sp1',n:'2,000 ₪ לא מתוכננים',q:'נכנסו 2,000 ₪ שלא תכננתם. מה קורה איתם?',o:[
+  ['הולכים לצד, או לסגור חוב','החלטה מהירה.','סכום שלא תכננתם הולך אצלכם לצד, או לסגור חוב.','','save',0],
+  ['קצת פינוק, קצת לצד','איזון.','סכום שלא תכננתם מתחלק אצלכם בין פינוק לצד.','','mix',1],
+  ['סוף סוף קונים משהו שרצינו','גם זה מותר.','סכום שלא תכננתם הולך אצלכם על משהו שרציתם מזמן.','','buy',2],
+  ['נעלמים, ולא ברור לאן','זה קורה בשקט.','סכום שלא תכננתם נעלם אצלכם, ולא ברור לאן.','','gone',1]]},
+ sp2:{e:'sp2',n:'קנייה של 400 ₪',q:'ראיתם משהו ב-400 ₪ שממש בא לכם. מה הסוף?',o:[
+  ['מחכים כמה ימים, ולרוב מוותרים','סבלנות.','על קנייה של 400 ₪ אתם מחכים כמה ימים.','','wait',0],
+  ['בודקים אם יש לזה מקום החודש','בודקים לפני.','לפני קנייה של 400 ₪ אתם בודקים אם יש לה מקום.','','check',0],
+  ['קונים, חיים פעם אחת','ברור.','כשבא לכם משהו ב-400 ₪, אתם קונים.','','buy',2],
+  ['קונים בתשלומים, ככה כמעט לא מרגישים','זה באמת מרגיש קטן.','משהו ב-400 ₪ נקנה אצלכם בתשלומים.','','pay',2]]},
+ sp3:{e:'sp3',n:'החיוב של כרטיס האשראי',q:'מגיע החיוב של כרטיס האשראי. מה הכי קרוב אליכם?',o:[
+  ['בערך מה שחשבנו','יש לכם תמונה.','החיוב באשראי יוצא בערך מה שחשבתם.','','known',0],
+  ['קצת יותר ממה שחשבנו','כמעט תמיד קצת יותר.','החיוב באשראי יוצא קצת יותר ממה שחשבתם.','','bit',1],
+  ['כל פעם מופתעים מחדש','הסכומים הקטנים מצטברים.','החיוב באשראי מפתיע אתכם כל פעם מחדש.','','shock',2],
+  ['מעדיפים לא לפתוח','תודה על הכנות.','את החיוב באשראי אתם מעדיפים לא לפתוח.','','shut',1]]},
+ story:{e:'story',n:'הכסף ילך קודם',q:'נניח שמחר בבוקר נשאר לכם כסף בסוף החודש, כל חודש. למה הוא הולך קודם?',o:()=>['home','kids','calm','trip','open'].filter(k=>k!=='kids'||kids()||A.who==='biz').map(k=>[STORY[k].o,STORY[k].ack,'','',k])},
+ dream:{e:'dream',n:'בעוד שנה',q:'עברה שנה, והכסף מסודר. איזה רגע הכי הייתם רוצים לראות?',o:()=>[...({
+   home:[['מסתכלים על דירה, ויודעים שזה אפשרי','','','מסתכלים על דירה ויודעים שזה אפשרי'],['משפרים משהו בבית, בלי הלוואה','','','משפרים משהו בבית, בלי הלוואה']],
+   kids:[['אומרים לילדים כן, בלב שלם','','','אומרים לילדים כן, בלב שלם'],['יודעים שיש להם על מה להישען','','','יודעים שלילדים יש על מה להישען']],
+   calm:[['פותחים את החשבון בלי דופק','','','פותחים את החשבון בלי דופק'],['משהו מתקלקל, וזה פשוט לא דרמה','','','רואים משהו מתקלקל, וזה פשוט לא דרמה']],
+   trip:[['חוזרים מחופשה, והיא כבר משולמת','','','חוזרים מחופשה שכבר שולמה'],['מזמינים בלי לעשות חשבון בראש','','','מזמינים בלי לעשות חשבון בראש']],
+   open:[['יודעים בדיוק כמה נשאר','','','יודעים בדיוק כמה נשאר'],['מחליטים לאן הכסף הולך, ולא להפך','','','מחליטים לאן הכסף הולך']]})[A.story||'open'],
+   ['פשוט פחות מחשבות על כסף','','','חושבים פחות על כסף']].map(x=>[x[0],'תמונה טובה. שמרנו אותה.','',x[3]])},
+ worry:{e:'worry',n:'מה מעכב',q:'ומה הכי מעכב אתכם מלסדר את זה?',o:()=>[
+  ['המחיר של ליווי','ברור, נתייחס לזה במפה.','אתם רוצים לדעת כמה ליווי עולה לפני שמתחילים.','זו שאלה שמגיעה לה תשובה ברורה לפני שמחליטים. אפשר לשאול אותה ישר בתחילת השיחה.'],
+  ['אין זמן לזה','ברור, נתייחס לזה במפה.','קשה לכם למצוא לזה זמן.','הליווי בנוי ממפגש אחד בשבוע, במשך 3 חודשים.'],
+  ['כבר ניסינו, וזה לא החזיק','ברור, נתייחס לזה במפה.','כבר ניסיתם, וזה לא החזיק.','מה שניסיתם הוא מידע טוב. כדאי לספר בשיחה איפה זה נעצר, ולהמשיך משם.'],
+  ['לא נעים שמישהו יראה','ברור, נתייחס לזה במפה.','לא נעים לכם שמישהו יראה את המספרים.','בשיחה הראשונה מדברים. אתם מחליטים מה לספר ומתי.'],
+  ...(A.who==='one'||A.who==='pk'?[]:[['אחד מאיתנו לא בעניין','ברור, נתייחס לזה במפה.','אחד מכם עוד לא בעניין.','אפשר להתחיל בשיחה אחת, ולהחליט יחד אחריה.']]),
+  ['שום דבר מיוחד, פשוט לא יצא','קורה, החיים מלאים.','שום דבר מיוחד לא מעכב אתכם, פשוט לא יצא.','אז הצעד הבא קטן: לבחור שעה שנוח לדבר בה.']]},
+ debt:{e:'debt',n:'מה פתוח',q:'ומה פתוח אצלכם היום, חוץ ממשכנתא?',o:()=>[
+  ...(A.dSurp==='נכנסים למינוס'?[]:[['אין מינוס ואין הלוואות','בסיס טוב.','אין לכם מינוס ואין הלוואות.','','none']]),
+  ['מינוס, לפעמים','רשמנו.','לפעמים אתם במינוס.','','some'],
+  ['מינוס, רוב החודש','תודה שסיפרתם.','רוב החודש אתם במינוס.','','minus'],
+  ['הלוואה אחת או יותר','רשמנו.','יש לכם הלוואה פתוחה, אחת או יותר.','','loan'],
+  ['גם מינוס וגם הלוואות','תודה שסיפרתם.','יש לכם גם מינוס וגם הלוואות.','','both']]},
+ when:{e:'when',n:'מתי להתחיל',q:'אם תמצאו את הדרך שמתאימה לכם, מתי הייתם רוצים להתחיל?',o:[['כבר עכשיו','','','','now'],['בחודש הקרוב','','','','month'],['בחצי השנה הקרובה','','','','half'],['כרגע רק מסתכלים','','','','look']]}
+};
+/* איזו שאלת יומיום נשאלת: לפי איפה לוחץ */
+const DAY=()=>({end:'dEnd',surp:'dSurp',mood:solo()?'dSolo':'dMood',big:'dBig',ok:'dOk'})[A.press||'ok'];
+const path=()=>['name','who','press',DAY(),'sp1','sp2','sp3','story','dream','worry','debt','when','phone'];
+const KEEP=['when','sp1','sp2','sp3']; /* לא נשענות על תשובות אחרות, ולכן לא נמחקות בשינוי */
+
+/* ===== הרגלי הוצאה: 3 שאלות, 0 עד 2 כל אחת, ועוד השבוע הראשון אם נשאל ===== */
+const pts=()=>['sp1','sp2','sp3',DAY()].reduce((s,k)=>s+(pick(k)[5]||0),0);
+const spend=()=>pts()>=4&&['buy','pay'].includes(A.sp2)?2:pts()>=2?1:0; /* נוטה לבזבז = גם ניקוד גבוה וגם קונה כשבא לו */
+const SPN=['שומרים','לפעמים מבזבזים','נוטים לבזבז']; /* רק ל-CRM. האדם לא רואה את המילה */
+const SPT=[
+ 'אתם עוצרים רגע לפני שהכסף יוצא. זה הרגל שאפשר לבנות עליו הרבה.',
+ 'חלק מהכסף שלכם יוצא מתוך החלטה, וחלק יוצא ברגע עצמו. שווה לראות איזה חלק גדול יותר.',
+ 'אצלכם ההחלטה נופלת ברגע עצמו, והחשבון מגיע אחר כך. לכן יכול להיות חודש שבו לא קניתם שום דבר גדול, ועדיין לא נשאר.'];
+/* כוח: לפי מה שענו באמת, מהחזק לחלש */
+const STRONG=()=>A.sp1==='save'?'כשנכנס כסף שלא תכננתם, אתם נותנים לו תפקיד. הרבה אנשים מגלים אותו רק אחרי שנגמר.'
+ :A.sp2==='check'?'אתם בודקים לפני שקונים. זה ההרגל שהכי קשה ללמוד, והוא כבר אצלכם.'
+ :A.sp2==='wait'?'אתם יודעים לחכות לפני קנייה. על ההרגל הזה אפשר לבנות.'
+ :A.sp3==='known'?'אתם יודעים בערך מה יצא באשראי עוד לפני שהחיוב מגיע. יש לכם יותר תמונה ממה שנדמה.'
+ :A.sp1==='mix'?'גם כשנכנס כסף לפינוק, חלק ממנו הולך אצלכם לצד. הרגל קטן, והוא כבר קיים.'
+ :A.debt==='none'?'אין לכם מינוס ואין הלוואות. מה שתחליטו לשנות מעכשיו יישאר אצלכם.'
+ :'עניתם בכנות גם על מה שפחות נעים. מי שמוכן להסתכל כבר יכול לשנות.';
+const TWIST=()=>A.press==='ok'&&['minus','both'].includes(A.debt)?' סיפרתם שאתם מסתדרים, וגם שיש מינוס. שני הדברים יכולים להיות נכונים ביחד, וכדאי לראות כמה אחד עולה לשני.'
+ :A.story==='trip'&&spend()===2?' בחרתם בחופשה, ובצדק. כשיש לה מקום משלה, היא לא מתחרה בכל קנייה קטנה.'
+ :A.story==='calm'&&spend()===2?' בחרתם בשקט, והקניות של הרגע לוקחות ממנו. זה לא סותר, זה מראה מאיפה להתחיל.'
+ :A.who==='biz'?' וכשהכסף של העסק והבית יחד, קשה לדעת מי מהם באמת מרוויח.':'';
+/* מה עוד אפשרי: רק מה שהליווי כולל היום */
+const CARDS={budget:['תקציב שאפשר לחיות איתו','כולל מקום קבוע להנאות.'],order:['סדר בהכנסות ובהוצאות','לדעת מה נכנס, מה יוצא ומה נשאר.'],goal:['תוכנית לחיסכון וליעדים','שהדבר הגדול יתחיל לזוז.'],habit:['הרגלים שנשארים','גם אחרי שהליווי נגמר.']};
+const REC=()=>spend()===2||A.story==='trip'?'budget':A.press==='big'||A.story==='home'||A.story==='kids'||A.press==='ok'?'goal':'order';
+
+/* ==================== מנוע ==================== */
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const srv=(o,keep)=>{o.src=SRC;if(!LIVE)return Promise.resolve({ok:true});return fetch(ENDPOINT,{method:'POST',keepalive:!!keep,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(r=>r.json())};
+const seen={},ev=e=>{if(seen[e])return;seen[e]=1;srv({t:e},true).catch(()=>{})}; /* כל אירוע נספר פעם אחת, גם אחרי חזרה */
+const FAST=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const ID='q'+Date.now().toString(36)+Math.random().toString(36).slice(2,8).padEnd(6,'0');
+let i=0,busy=false,tok=0;
+const vv=x=>typeof x==='function'?x():x,opts=k=>vv(N[k].o),val=x=>x[4]||x[0],pick=k=>N[k]&&opts(k).find(x=>val(x)===A[k])||[];
+const hear=k=>pick(k)[2]||'',more=k=>pick(k)[3]||'',said=k=>N[k]?pick(k)[0]:A[k];
+const HEAD=b=>`<header class="hd"><div class="in"><img src="/bdika/logo.webp" alt="${BRAND}" width="101" height="84">${b?'<button class="back" id="back">חזרה</button>':''}</div></header>`;
+const top0=()=>window.scrollTo(0,0),nap=ms=>new Promise(r=>setTimeout(r,FAST||window.QUICK?0:ms));
+function say(P,n){const k=P[n];if(k==='name')return COPY.hello;if(k==='phone')return[`${A.name}, ${COPY.last[0]}`,COPY.last[1]];
+ const p=P[n-1],ack=p==='name'?`נעים להכיר, ${A.name}.`:pick(p)[1];return[ack,vv(N[k].q)].filter(Boolean)}
+const LEFT=n=>n===1?'שאלה אחרונה':n<=5?'נשארה בערך דקה':n<=9?'נשארו בערך 2 דקות':'נשארו בערך '+T3;
+function land(){app.innerHTML=HEAD()+`<main class="land"><div class="in"><h1>${COPY.h1}<span>${COPY.h2}</span></h1><p>${COPY.sub}</p><ul class="led empty" aria-label="מה יהיה במפה">${COPY.rows.map((r,n)=>`<li><b>${r}</b><i style="width:${[86,62,74,48][n]}%"></i></li>`).join('')}</ul><button class="btn" id="go">${COPY.cta}</button><small>${COPY.under}</small><div class="who"><img src="/bdika/matan.webp" alt="" width="52" height="52"><span><b>מתן רג'ואן</b>, מלווה פיננסי. ${BRAND}</span></div></div></main>`;$('#go').onclick=()=>{ev('start');i=0;chat();ask()};top0()}
+function chat(){app.innerHTML=`<div class="chat"><div class="ctop">${HEAD(1)}<div class="bar" role="progressbar" aria-label="התקדמות" aria-valuemin="0" aria-valuemax="100">${path().map(()=>'<i></i>').join('')}</div><p class="cnt" id="cnt"></p></div><div class="in log" id="log"></div><div class="now" id="now"><div class="in log" id="cur" aria-live="polite"></div><div class="dock"><div class="in" id="dock"></div></div></div></div>`;
+ $('#back').onclick=()=>{if(busy)return;tok++;if(!i){land();return}i--;redraw();ask()};redraw()}
+const bub=(t,me)=>{const d=document.createElement('div');d.className='b '+(me?'me':'us');d.textContent=t;$('#cur').append(d);return d};
+/* תיקון הקפיצה: #log מה שנאמר, #now השאלה הנוכחית בגובה שמור. גלילה אחת לכל שאלה, בלי focus בטלפון */
+const flush=()=>$('#log').append(...$('#cur').childNodes);
+const go1=m=>{const h=$('.ctop').offsetHeight;window.scrollTo({top:Math.max(0,scrollY+$('#now').getBoundingClientRect().top-h),behavior:FAST?'auto':m})};
+function redraw(){$('#log').innerHTML=$('#cur').innerHTML='';const P=path();for(let n=0;n<i;n++){say(P,n).forEach(t=>bub(t));bub(said(P[n]),1);flush()}go1('auto')}
+function next(){const k=path()[i];ev('q-'+(N[k]?N[k].e:k));document.activeElement?.blur?.();$('#dock').innerHTML='';flush();bub(said(k),1);i++;ask()}
+async function ask(){const P=path(),k=P[i],T=P.length,my=++tok;
+ if(k==='phone'&&UNFIT()){finish(false);return}
+ const dock=$('#dock');dock.innerHTML='';
+ $('.bar').setAttribute('aria-valuenow',Math.round(i/T*100));document.querySelectorAll('.bar i').forEach((x,n)=>x.classList.toggle('on',n<i));$('#cnt').textContent=`שאלה ${i+1} מתוך ${T} · ${LEFT(T-i)}`;
+ if($('#log').childNodes.length)go1('smooth');
+ for(const t of say(P,i)){const d=bub('');d.innerHTML='<span class="dots" aria-label="מקלידים"><i></i><i></i><i></i></span>';await nap(Math.min(950,350+t.length*8));if(my!==tok)return;d.textContent=t;await nap(130);if(my!==tok)return}
+ if(k==='name'){dock.innerHTML=`<form id="f" class="send"><label class="hp" for="nm">שם פרטי</label><input id="nm" placeholder="השם שלך" autocomplete="given-name" maxlength="30" value="${esc(A.name)}"><button class="btn">המשך</button></form><div class="err" id="er" role="alert"></div>`;$('#f').onsubmit=e=>{e.preventDefault();const v=$('#nm').value.replace(/\s+/g,' ').trim();if(v.length<2){$('#er').textContent='נשמח לדעת איך לפנות אליכם';return}A.name=v;next()}}
+ else if(k==='phone'){dock.innerHTML=`<form id="f" novalidate><div class="fld"><label for="ph">טלפון נייד</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="05X-XXXXXXX" value="${esc(A.phone)}"></div><div class="hp" aria-hidden="true"><label for="wb">אתר</label><input id="wb" tabindex="-1" autocomplete="off"></div><label class="chk"><input type="checkbox" id="ok"><span>אני מאשר/ת ל${BRAND} לחזור אליי בטלפון או בוואטסאפ. <a href="${PRIVACY}" target="_blank" rel="noopener">מדיניות פרטיות</a></span></label><div class="err" id="er" role="alert"></div><button class="btn" id="sb">${COPY.open}</button></form>`;$('#f').onsubmit=e=>{e.preventDefault();lead()}}
+ else{dock.innerHTML=`<div class="opts" role="group" aria-label="תשובות אפשריות">${opts(k).map(x=>`<button class="opt" aria-pressed="${A[k]===val(x)}" data-x="${esc(val(x))}">${esc(x[0])}</button>`).join('')}</div>`;
+  dock.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const v=b.dataset.x;if(A[k]!==v){A[k]=v;const keep=path().slice(0,i+1);Object.keys(N).forEach(z=>{if(!keep.includes(z)&&!KEEP.includes(z))delete A[z]})}next()})}
+ if(matchMedia('(hover:hover)').matches)dock.querySelector('input')?.focus({preventScroll:true})}
+function lead(){if(busy)return;const er=$('#er'),d=$('#ph').value.replace(/\D/g,'').replace(/^972/,'0');A.phone=$('#ph').value.trim();
+ if(!/^05\d{8}$/.test(d)){er.textContent=d.length<10?'נראה שחסרה ספרה במספר הנייד':'נראה שיש טעות במספר הנייד';return}if(!$('#ok').checked){er.textContent='כדי להמשיך צריך לסמן אישור';return}
+ ev('q-phone');finish(true,{phone:d,hp:$('#wb').value})}
+/* מה שנשלח ל-CRM: כל תשובה עם השם שלה, והרגלי ההוצאה כשורה אחת עם הנימוק */
+function payload(x){const qa=path().filter(z=>N[z]&&A[z]).map(z=>[N[z].n,z==='story'?STORY[A.story].g:said(z)]);
+ qa.splice(2,0,['הרגלי הוצאה',`${SPN[spend()]}`]);
+ return{t:'lead_done',id:ID,name:A.name,phone:x.phone,hp:x.hp,qa,answers:{who:said('who'),goal:STORY[A.story].g},fit:FIT(),level:LEVEL(),pct:LEVEL()*30,mortgage:false}}
+let sent=null,ok=false; /* ok = השאיר טלפון */
+const send=p=>srv(p).then(r=>{if(!r.ok)throw 0;return true});
+async function finish(withPhone,x){busy=true;tok++;ok=withPhone;const p=withPhone?payload(x):null;
+ app.innerHTML=HEAD()+`<div class="wait" role="status"><h2>מכינים את המפה של ${esc(A.name)}</h2><ul class="led empty">${COPY.rows.map(r=>`<li><b>${r}</b><i></i></li>`).join('')}</ul></div>`;top0();
+ const job=p?send(p).catch(()=>nap(1500).then(()=>send(p))).catch(()=>false):Promise.resolve(true);
+ for(const el of document.querySelectorAll('.wait i')){await nap(480);el.style.width='88%'}
+ await Promise.race([job,nap(6000)]);await nap(350);busy=false;sent=job;ev('report');rep(p)}
+function rep(p){const s=STORY[A.story],d=DAY(),r=REC();
+ app.innerHTML=HEAD()+`<main><section class="sec mir"><div class="in"><p>המפה של ${esc(A.name)}</p><h1>${esc(s.t.replace('{n}',A.name))}</h1><span class="tag">${s.name}</span></div></section>
+ <section class="sec"><div class="in"><div class="fail" id="fail" role="alert" hidden><span>הפרטים שלכם עוד לא הגיעו אלינו.</span><button class="btn" id="again">לשלוח שוב</button></div><h2>מה ששמענו מכם</h2><ul class="led"><li><b>איפה זה לוחץ</b><span>${hear('press')}</span></li><li><b>ביום יום</b><span>${hear(d)}</span></li><li><b>כשנכנס כסף</b><span>${hear('sp1')}</span></li><li><b>כשרוצים משהו</b><span>${hear('sp2')}</span></li><li><b>כשמגיע החיוב</b><span>${hear('sp3')}</span></li><li><b>מה פתוח</b><span>${hear('debt')}</span></li><li><b>לאן הייתם רוצים</b><span>${s.key}</span></li></ul></div></section>
+ <section class="sec white"><div class="in"><h2>מה זה אומר</h2><p class="big">${more(d)}</p><p>${SPT[spend()]}${TWIST()}</p><p>כשדמיינתם את עצמכם בעוד שנה, ראיתם שאתם ${more('dream')}. לשם אתם רוצים להגיע.</p></div></section>
+ <section class="sec"><div class="in"><h2>מה כבר עובד אצלכם</h2><p class="big">${STRONG()}</p></div></section>
+ <section class="sec white"><div class="in"><h2>מאיפה מתחילים</h2><p class="big">${s.way}</p></div></section>
+ ${ok?`<section class="sec"><div class="in"><h2>ומה שמעכב אתכם</h2><p class="big">${hear('worry')}</p><p>${more('worry')}</p></div></section>`:''}
+ <section class="sec white"><div class="in"><h2>מה כולל הליווי</h2><p>3 חודשים, מפגש אחד בשבוע. ${ok?'אפשר לסמן כל מה שמעניין, גם יותר מאחד.':''}</p><div class="cards">${[r,...Object.keys(CARDS).filter(k=>k!==r)].map(k=>`<${ok?`button aria-pressed="${k===r}"`:'div'} class="card" data-k="${k}"><b>${CARDS[k][0]}</b><span>${CARDS[k][1]}</span>${ok||k===r?`<em>${k===r?'הכי קרוב למה שסיפרתם':'מעניין אותנו'}</em>`:''}</${ok?'button':'div'}>`).join('')}</div></div></section></main>
+ ${ok?`<section class="sec"><div class="in"><h2>איך ממשיכים מכאן</h2><div class="who"><img src="/bdika/matan.webp" alt="" width="52" height="52"><span><b>מתן רג'ואן</b>, מלווה פיננסי</span></div><p>הצעד הבא הוא שיחה קצרה על מה שכתבתם. נחזור אליכם.</p><h3>מתי נוח לדבר?</h3><div class="times">${['בבוקר','בצהריים','בערב'].map(x=>`<button aria-pressed="false">${x}</button>`).join('')}</div><p id="tm" role="status"></p><form id="mo" novalidate><h3>רוצים להוסיף עוד משהו?</h3><p>לא חובה. זה עוזר לנו להגיע מוכנים לשיחה.</p><div class="fld"><label for="em">מייל</label><input id="em" type="email" dir="ltr" maxlength="110" autocomplete="email"></div><div class="fld"><label for="qu">שאלה, או משהו שחשוב שנדע</label><textarea id="qu" rows="3" maxlength="400"></textarea></div><p class="err" id="me" role="alert"></p><button class="btn">להוסיף לפרטים שלי</button></form></div></section>`:`<section class="sec"><div class="in"><h2>חשוב שתדעו</h2><p>${COPY.noPhone}</p></div></section>`}
+ <footer class="foot"><div class="in">${BRAND} · <a href="${PRIVACY}" target="_blank" rel="noopener">מדיניות פרטיות</a><br>המפה היא כלי להתבוננות, ואינה ייעוץ פיננסי או ייעוץ השקעות.</div></footer>`;top0();
+ if(!ok)return;
+ if(p&&sent)sent.then(g=>{if(g===false)$('#fail').hidden=false});
+ const ag=$('#again');if(ag)ag.onclick=()=>{ag.disabled=true;sent=send(p).then(()=>{$('#fail').hidden=true;return true}).catch(()=>{ag.disabled=false;return false})};
+ let tm='',em='',qu='',q=Promise.resolve();
+ /* העדכונים יוצאים אחד אחרי השני, ורק אחרי שהליד עצמו נשמר */
+ const upd=()=>q=q.catch(()=>{}).then(()=>sent).then(g=>{if(g===false)throw 0;return srv({t:'lead_more',id:ID,time:tm,email:em,ask:qu,cards:[...app.querySelectorAll('.card[aria-pressed=true] b')].map(b=>b.textContent).join(', ')})}).then(z=>{if(!z.ok)throw 0});
+ let ct;app.querySelectorAll('.card').forEach(c=>c.onclick=()=>{const on=c.getAttribute('aria-pressed')!=='true';c.setAttribute('aria-pressed',on);c.querySelector('em').textContent=on?'סימנתם':'מעניין אותנו';clearTimeout(ct);ct=setTimeout(()=>upd().catch(()=>{}),900)});
+ const saved=LIVE?'רשמנו, תודה.':'בטיוטה זה לא נשמר.';
+ app.querySelectorAll('.times button').forEach(b=>b.onclick=()=>{app.querySelectorAll('.times button').forEach(z=>z.setAttribute('aria-pressed',z===b));tm=b.textContent;$('#tm').textContent='רושמים...';upd().then(()=>{$('#tm').textContent=saved}).catch(()=>{$('#tm').textContent='לא הצלחנו לרשום את השעה. אפשר ללחוץ שוב.'})});
+ const mo=$('#mo');mo.onsubmit=e=>{e.preventDefault();em=$('#em').value.trim();qu=$('#qu').value.trim();const er=$('#me');er.textContent='';if(!em&&!qu){er.textContent='אפשר למלא רק מה שנוח, גם שדה אחד מספיק';return}if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){er.textContent='נראה שיש טעות במייל';return}
+  const b=mo.querySelector('.btn');b.disabled=true;upd().then(()=>{mo.innerHTML=`<p role="status">${LIVE?'תודה, הוספנו לפרטים שלכם.':saved}</p>`}).catch(()=>{b.disabled=false;er.textContent='השליחה לא הצליחה. אפשר לנסות שוב.'})}}
+/* ==================== טיוטה בלבד ==================== */
+const reset=o=>{tok++;busy=false;ok=true;sent=null;for(const k in A)delete A[k];Object.assign(A,o)};
+if(DRAFT){$('#draft').hidden=false;$('#dtx').textContent=LIVE?'טיוטה במצב בדיקה, הליד נשמר כבדיקה.':'טיוטה, כלום לא נשמר.';
+ $('#demo').innerHTML=Object.keys(STORY).map(k=>`<button data-k="${k}">${{home:'בית',kids:'ילדים',calm:'שקט',trip:'חופשה',open:'לא יודעים'}[k]}</button>`).join(' ');
+ const D={home:['big',1,'pay'],kids:['surp',2,'check'],calm:['mood',1,'wait'],trip:['end',2,'buy'],open:['ok',1,'check']};
+ $('#demo').querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;reset({name:'דני',who:'ck',press:D[k][0],sp2:D[k][2],story:k});A[DAY()]=val(opts(DAY())[D[k][1]]);A.sp1=k==='trip'?'buy':'mix';A.sp3=k==='trip'?'shock':'bit';for(const z of path())if(N[z]&&!A[z])A[z]=val(opts(z)[0]);rep()});
+ window.__q={A,N,path,opts,val,pick,reset,rep,land,payload,spend,pts,FIT,UNFIT,setOk:v=>ok=v,ID}}
+ev('visit');land();
+}
+</script></body></html>
